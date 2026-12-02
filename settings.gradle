@@ -1,0 +1,3 @@
+rootProject.name = 'WORLD-The-Last-Freedom'
+include ':core'
+include ':lwjgl3'

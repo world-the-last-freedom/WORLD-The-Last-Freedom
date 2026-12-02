@@ -1,33 +1,47 @@
-# WORLD The Last Freedom
+# WORLD: The Last Freedom
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+**WORLD: The Last Freedom** — 3D-игра для Windows, созданная на Java с использованием LibGDX.
 
-This project was generated without an `ApplicationListener` implementation.
+## Текущая версия
 
-## Platforms
+- 3D-сцена с землёй, деревьями и камнями.
+- Управление персонажем с клавиатуры.
+- Оконный режим: 1280 × 720.
+- Автоматическая сборка Windows `.exe` через GitHub Actions.
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## Управление
 
-## Gradle
+| Клавиша | Действие |
+|---|---|
+| `W` | Вперёд |
+| `A` | Влево |
+| `S` | Назад |
+| `D` | Вправо |
+| `Shift` | Ускорение |
+| `Esc` | Выход из игры |
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+## Как собрать Windows EXE
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+1. Загрузите содержимое проекта в GitHub-репозиторий.
+2. Откройте вкладку **Actions**.
+3. Выберите workflow **Build Windows EXE**.
+4. Нажмите **Run workflow**.
+5. После успешного завершения откройте запуск и скачайте артефакт `WORLD-The-Last-Freedom-Windows-EXE`.
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+GitHub Actions выполняет сборку на Windows. Результат будет доступен как артефакт запуска workflow.
+
+## Структура проекта
+
+- `core/` — основной игровой код на Java.
+- `lwjgl3/` — desktop-версия для Windows, Linux и macOS.
+- `.github/workflows/` — автоматическая Windows-сборка.
+
+## Технологии
+
+- Java 17
+- LibGDX 1.13.1
+- Gradle 8.7
+
+## Статус
+
+Проект находится в разработке. Windows-сборка ещё должна быть проверена запуском GitHub Actions.

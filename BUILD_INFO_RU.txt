@@ -1,0 +1,21 @@
+WORLD: The Last Freedom — исправленная конфигурация проекта
+
+В этой версии:
+- упрощён settings.gradle, убран dependencyResolutionManagement;
+- убраны современные короткие Gradle DSL-конструкции;
+- выставлена совместимость Java 8 для более широкого диапазона JDK;
+- desktop-модуль использует стандартный application plugin;
+- добавлена задача desktopJar для упаковки классов и runtime-зависимостей.
+
+Сборка:
+1. Сначала запусти build lwjgl3.
+2. Затем запусти задачу :lwjgl3:desktopJar (если IDE показывает список Gradle tasks).
+
+Ожидаемый результат:
+lwjgl3/build/libs/WORLD-The-Last-Freedom-desktop.jar
+
+Важно:
+core.jar — это только общий игровой модуль.
+JAR desktopJar — desktop-сборка, но не Windows EXE.
+Настоящий Windows EXE создаётся отдельно на Windows через jpackage и установленный JDK.
+Управление прототипом: W/A/S/D — движение, Shift — бег, Esc — выход.
