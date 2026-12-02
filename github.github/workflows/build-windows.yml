@@ -1,0 +1,37 @@
+name: Build The Last Freedom Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Grant execute permission
+        shell: bash
+        run: chmod +x gradlew
+
+      - name: Build Windows Desktop
+        run: ./gradlew lwjgl3:dist
+
+      - name: Create EXE
+        run: |
+          jpackage --type exe --input lwjgl3/build/libs --main-jar lwjgl3.jar --name TheLastFreedom --dest output --win-console
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheLastFreedom-Windows
+          path: output/*.exe
